@@ -1,0 +1,1206 @@
+settings @{
+  randomSeed: "71a5fea333d81c2c1b71da11491a76f5",
+  viewport: @{
+    xmin: -8.81558,
+    xmax: 8.81558,
+    ymin: -7.157185865506731,
+    ymax: 6.586789252603506,
+  },
+  complex: true,
+  showGrid: false,
+  showXAxis: false,
+  showYAxis: false,
+}
+
+ticker r_eset @{ minStep: 1 }
+
+folder "Background colour" {
+  o_pacity = 1 @{ color: "#6042a6", slider: @{ min: 0, max: 1 } }
+
+  -1 < |x| @{
+    color: b_eige,
+    hidden: true,
+    lines: @{ width: 0 },
+    fill: o_pacity,
+  }
+
+  image "Screenshot 2025-10-31 at 9.26.22 AM.png" @{
+    url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAqCAYAAADf/ynVAAAAc0lEQVR4AezSsQkAMQxD0SP7b3ObZYGkVqffOfADKQwqzLPW2f+Z+Nc39LkYPYxiilEBmrdjilEBmrdjilEBmrdjilEBmrdjilEBmrdjb4gVW3rKAikiigVHMShWIEVEseAoBsUKpIgoFhzFoFiBFJGxYhcAAP//yJ2pgQAAAAZJREFUAwC9YIqHox1QSwAAAABJRU5ErkJggg==",
+    width: 100,
+    height: 100,
+    center: C_6,
+    opacity: o_pacity,
+  }
+
+  C_6 = (0, 0) @{
+    color: "#2d70b3",
+    hidden: true,
+    points: @{ opacity: 0.9, size: 9, drag: "XY" },
+  }
+} @{ collapsed: true, hidden: true }
+
+"Below is the interpolation parameter"
+
+p_arameter = 1 @{
+  color: "#388c46",
+  slider: @{ loopMode: "PLAY_ONCE", min: 0, max: 1 },
+}
+
+folder "Modify the speed of the interpolation parameter" {
+  p_ar = s_mooth(p_arameter) @{
+    color: "#2d70b3",
+    slider: @{ loopMode: "PLAY_ONCE", min: 0, max: 1 },
+  }
+
+  "Write g(par2) into the par expression to modify its speed. The speed will follow whichever function g(x) is equal to. For instance, x^4 is slow at the start (when x is close to 0) but the derivative becomes large when gets larger (closer to 1 in this case)."
+
+  g(x) = x ^ 4 @{ color: "#6042a6", hidden: true }
+
+  "Smoothstep function"
+
+  s_mooth(t) =
+    {t <= 0: 0, 0 < t < 1: t(1 - (1 - t) ^ 2) + (1 - t) * t ^ 2, t >= 1: 1} @{
+    color: "#2d70b3",
+  }
+
+  s_mooth(x) @{ color: "#388c46", hidden: true }
+
+  "Bezier curve interpolation"
+
+  table {
+    x_4 = [0, 1.92, 2.85, 4] @{ color: "#6042a6", hidden: true }
+
+    y_4 = [0, -0.057, 0.9, 1] @{
+      color: "#000000",
+      hidden: true,
+      points: @{ opacity: 0.9, size: 9, drag: "XY" },
+    }
+  }
+
+  phi(t) = B_c(x_4, y_4) @{ color: "#2d70b3" }
+
+  phi(t) @{ color: "#2d70b3", hidden: true }
+} @{ collapsed: true }
+
+"f(z) is the complex function"
+
+f(z) = |sin(z)| / z @{ color: "#000000" }
+
+folder "Grid parameters" {
+  n_umLines = 2 * (2 * r_0 * d_0 + 1) @{ color: "#000000" }
+
+  "Density of lines"
+
+  d_0 = 3 @{
+    color: "#2d70b3",
+    hidden: true,
+    slider: @{ min: 0, max: 20, step: 1 },
+  }
+
+  "Render distance of lines"
+
+  r_0 = 6 @{
+    color: "#c74440",
+    hidden: true,
+    slider: @{ min: 0, max: 20, step: 1 },
+  }
+} @{ collapsed: true, hidden: true }
+
+"Visualizations:"
+
+folder "Individual point" {
+  o_utput = i_nput + p_ar(f(i_nput) - i_nput) @{
+    color: "#388c46",
+    points: @{ opacity: 0.9, size: 9, drag: "NONE" },
+    label: @{
+      text: "𝑓(z)",
+      size: 1,
+      orientation: "default",
+      angle: 0,
+      editableMode: "NONE",
+    },
+  }
+
+  i_nput = -0.5 + i @{
+    color: "#2d70b3",
+    label: @{
+      text: "z",
+      size: 1,
+      orientation: "default",
+      angle: 0,
+      editableMode: "NONE",
+    },
+  }
+} @{ collapsed: true, hidden: true }
+
+folder "Background" {
+  polygon((20, 20), (20, -20), (-20, -20), (-20, 20)) @{
+    color: B_ackgroundColour,
+    lines: @{ width: 0 },
+    fill: 1,
+  }
+
+  B_ackgroundColour = hsv(240, s_mooth(p_aram7), s_mooth(1 - p_aram7)) @{
+    color: "#c74440",
+  }
+} @{ collapsed: true }
+
+folder "Multiple compositions of Complex functions" {
+  g_0(z) = 0.01 * z ^ 3 @{ color: "#c74440" }
+
+  g_1(z) = e ^ ((tau / 8 + s_mooth(1 - p_aram2) * tau) * i) * z @{
+    color: "#2d70b3",
+  }
+
+  g_2(z) = |z| / z @{ color: "#388c46" }
+
+  g_3(z) = 8 / z @{ color: "#6042a6" }
+
+  g_4(z) = |sin(z)| / z @{ color: "#000000" }
+
+  g_5(z) = e ^ (pi * s_mooth(p_aram6) * i) * z @{ color: "#c74440" }
+
+  g_6(z) = 1 / z + |z| / z @{ color: "#6042a6" }
+
+  g_7(t) = T_B(x_eye, y_eye) @{ color: "#6042a6" }
+
+  g_8(t, x, y) = T_B(x_eyes(1, x), y_eyes(1, y)) @{ color: "#000000" }
+
+  "Linear interpolation composition animations:"
+
+  c_omp0 = l_erpC(P_L(t), g_0(P_L(t)), s_mooth(p_aram0)) @{
+    color: "#2d70b3",
+    hidden: true,
+  }
+
+  c_omp1 = l_erpC(c_omp0, g_1(c_omp0), s_mooth(p_aram1)) @{
+    color: "#c74440",
+    hidden: true,
+  }
+
+  "Comp 2,3,4,5, and 6 are the displayables"
+
+  c_omp2 = l_erpC(c_omp1, g_2(c_omp1), s_mooth(1 - p_aram2)) @{
+    color: "#2d70b3",
+    hidden: true,
+    lines: @{ opacity: 0.9, width: 2 },
+  }
+
+  c_omp3 =
+    l_erpC(
+      e ^ ((pi / 4) * i) * g_0(P_L(t)),
+      e ^ (pi * s_mooth(p_aram3) * i) * g_3(P_L(t)),
+      s_mooth(p_aram3)
+    ) @{ color: "#2d70b3", hidden: true, lines: @{ opacity: 0.9, width: 2 } }
+
+  c_omp4 =
+    l_erpC(
+      -g_3(P_L(t)),
+      -(4 * s_mooth(p_aram4)) * e ^ (pi * s_mooth(p_aram4) * i) * g_2(P_L(t)),
+      s_mooth(p_aram4)
+    ) @{ color: "#2d70b3", hidden: true, lines: @{ opacity: 0.9, width: 2 } }
+
+  c_omp5 = l_erpC(-4 * g_2(P_L(t)), g_4(P_L(t)), s_mooth(p_aram5)) @{
+    color: "#2d70b3",
+    hidden: true,
+    lines: @{ opacity: 0.9, width: 2 },
+  }
+
+  c_omp6 = l_erpC(g_4(P_L(t)), g_5(P_L(t)), s_mooth(p_aram6)) @{
+    color: "#2d70b3",
+    hidden: true,
+    lines: @{ opacity: 0.9, width: 2 },
+  }
+
+  c_omp7 =
+    l_erpC(
+      g_5(P_L(t)),
+      e ^ (pi * s_mooth(p_aram7) * i) * g_6(P_L(t)),
+      s_mooth(p_aram7)
+    ) @{
+    color: g_ridColour0,
+    hidden: true,
+    lines: @{ opacity: 0.9, width: 2 - 1.5 * s_mooth(p_aram7) },
+  }
+
+  "Animation 8: Disable all previous,\nActivate: comp8, retina"
+
+  c_omp8 = l_erpC(g_6(P_L(t)), g_7(t), s_mooth(p_aram8)) @{
+    color: w_hite,
+    hidden: true,
+    lines: @{ opacity: 0.9, width: 0.5 },
+    domain: @{ t: @{ min: 0, max: 1 + 4 * s_mooth(p_aram8) } },
+  }
+
+  r_etina = c_ircleGradient((0, 0), 0.1, 0.6, 1, 20, 0) @{
+    color: r_etinaColourList,
+    lines: @{ width: 0 },
+    fill: 0.2 * p_aram8 ^ 5,
+    domain: @{ t: @{ min: 0, max: tau } },
+  }
+
+  "Animation 9: Disable comp8, Keep retina\nActivate eye9, blackEyeBottom, blackEyeTop"
+
+  b_lackEyeBottom =
+    (
+      T_B(
+        x_eyes(1, [0, 0, 0, 0, 0, 0, 0]),
+        join(
+          y_eyes(1, [0, 0, 0, 0, 0, 0, 0])[1 ... 4],
+          y_eyes(1, [0, S, S, 0, -S, -S, 0])[2 ... 4]
+        )
+      )
+      with S = 1.75 * s_mooth(p_aram9)
+    ) @{
+    color: "#000000",
+    lines: @{ width: 0 },
+    fill: 1,
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  b_lackEyeTop =
+    (
+      T_B(
+        x_eyes(1, [0, 0, 0, 0, 0, 0, 0]),
+        join(
+          y_eyes(1, [0, 0, 0, 0, 0, 0, 0])[4 ... 7],
+          y_eyes(1, [0, S, S, 0, -S, -S, 0])[5 ... 7]
+        )
+      )
+      with S = 1.75 * s_mooth(p_aram9)
+    ) @{
+    color: "#000000",
+    lines: @{ width: 0 },
+    fill: 1,
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  e_ye9 =
+    (
+      g_8(t, [0, 0, 0, 0, 0, 0, 0], [0, S, S, 0, -S, -S, 0])
+      with S = 1.75 * s_mooth(p_aram9)
+    ) @{
+    color: w_hite,
+    lines: @{ opacity: 0.9, width: 0.6 - 0.6 * p_aram9 ^ 5 },
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  g_ridColour0 =
+    hsv(210, 0.75 - 0.75 * s_mooth(p_aram7), 0.75 + 0.25 * s_mooth(p_aram7)) @{
+    color: "#2d70b3",
+  }
+
+  r_etinaColourList = c_olourGradientHSV([10, 1, 0.75], [70, 0, 1], 20, 1.1) @{
+    color: "#000000",
+  }
+
+  p_aram0 = p_aram2 @{
+    color: "#000000",
+    slider: @{ loopMode: "PLAY_ONCE", min: 0, max: 1 },
+  }
+
+  p_aram1 = 1 @{
+    color: "#000000",
+    slider: @{ loopMode: "PLAY_ONCE", min: 0, max: 1 },
+  }
+
+  p_aram2 = 1 @{
+    color: "#000000",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+
+  p_aram3 = 1 @{
+    color: "#000000",
+    slider: @{ loopMode: "PLAY_ONCE", min: 0, max: 1 },
+  }
+
+  p_aram4 = 1 @{
+    color: "#388c46",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+
+  p_aram5 = 1 @{
+    color: "#000000",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+
+  p_aram6 = 1 @{
+    color: "#000000",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+
+  p_aram7 = 1 @{
+    color: "#6042a6",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+
+  p_aram8 = 1 @{
+    color: "#2d70b3",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+
+  p_aram9 = 0 @{
+    color: "#000000",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+} @{ collapsed: true, hidden: true }
+
+folder "Multiple eyes animation" {
+  l_ookingPoint = [0, 0, 10 * s_mooth(l_ookingZ)] @{ color: "#000000" }
+
+  l_ookingZ = 0 @{
+    color: "#6042a6",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+
+  table {
+    x_eyesPos = [3, -7, -6, p_osX] @{ color: "#c74440", hidden: true }
+
+    y_eyesPos = [4.2, 6.2, -0.7, p_osY] @{ color: "#2d70b3", hidden: true }
+
+    z_eyesPos = [3.5, 15, 1, p_osZ] @{ color: "#388c46", hidden: true }
+  }
+
+  e_yePosVector(n) = [x_eyesPos[n], y_eyesPos[n], z_eyesPos[n]] @{
+    color: "#000000",
+  }
+
+  "Eye Opacity function"
+
+  E_O(n) =
+    (
+      o_pacity - o_pacity(p_aram10) ^ 2
+      with o_pacity = 0.6 * (1 / z_eyesPos[n]) ^ 0.5
+    ) @{ color: "#388c46" }
+
+  "Iris Opacity function"
+
+  I_O(n) =
+    (
+      o_pacity - o_pacity * s_mooth(p_aram10 ^ 0.5)
+      with o_pacity = 0.2 * (1 / z_eyesPos[n]) ^ 0.25
+    ) @{ color: "#2d70b3" }
+
+  p_osX = 5 @{ color: "#c74440", hidden: true }
+
+  p_osY = -4.9 @{ color: "#2d70b3", hidden: true, slider: @{ reversed: true } }
+
+  p_osZ = 4.3 @{ color: "#388c46", hidden: true, slider: @{ reversed: true } }
+
+  c_amPosition = -10 @{ color: "#000000", slider: @{ min: -15, max: 0 } }
+
+  e_yeMatrix(n_ormalVector) =
+    (
+      join(B_I, B_J)
+      with B_I = b_asisVectorI(n_ormalVector), B_J = b_asisVectorJ(
+        n_ormalVector,
+        b_asisVectorI(n_ormalVector)
+      )
+    ) @{ color: "#388c46" }
+
+  M_1 = e_yeMatrix(e_yePosVector(1) + l_ookingPoint) @{
+    color: "#6042a6",
+    hidden: true,
+  }
+
+  M_2 = e_yeMatrix(e_yePosVector(2) + l_ookingPoint) @{
+    color: "#6042a6",
+    hidden: true,
+  }
+
+  M_3 = e_yeMatrix(e_yePosVector(3) + l_ookingPoint) @{
+    color: "#6042a6",
+    hidden: true,
+  }
+
+  M_4 = e_yeMatrix(e_yePosVector(4) + l_ookingPoint) @{
+    color: "#6042a6",
+    hidden: true,
+  }
+
+  e_yePoints2D1 =
+    (
+      p_ointIntersect(g_etVectorAt(e_yePoints1, n), c_amPosition)
+      with e_yePoints1 = E_yePointTransform(
+        e_yePosVector(1),
+        M_1,
+        s_mooth(p_aram10),
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#c74440", hidden: true }
+
+  e_yePoints2D2 =
+    (
+      p_ointIntersect(g_etVectorAt(e_yePoints2, n), c_amPosition)
+      with e_yePoints2 = E_yePointTransform(
+        e_yePosVector(2),
+        M_2,
+        s_mooth(p_aram10),
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#c74440", hidden: true }
+
+  e_yePoints2D3 =
+    (
+      p_ointIntersect(g_etVectorAt(e_yePoints3, n), c_amPosition)
+      with e_yePoints3 = E_yePointTransform(
+        e_yePosVector(3),
+        M_3,
+        s_mooth(p_aram10),
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#c74440", hidden: true }
+
+  e_yePoints2D4 =
+    (
+      p_ointIntersect(g_etVectorAt(e_yePoints4, n), c_amPosition)
+      with e_yePoints4 = E_yePointTransform(
+        e_yePosVector(4),
+        M_4,
+        s_mooth(p_aram10),
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#c74440", hidden: true }
+
+  i_risPoints2D1 =
+    (
+      p_ointIntersect(g_etVectorAt(i_risPoints1, n), c_amPosition)
+      with i_risPoints1 = I_risPointTransform(
+        e_yePosVector(1),
+        M_1,
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#2d70b3", hidden: true }
+
+  i_risPoints2D2 =
+    (
+      p_ointIntersect(g_etVectorAt(i_risPoints2, n), c_amPosition)
+      with i_risPoints2 = I_risPointTransform(
+        e_yePosVector(2),
+        M_2,
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#2d70b3", hidden: true }
+
+  i_risPoints2D3 =
+    (
+      p_ointIntersect(g_etVectorAt(i_risPoints3, n), c_amPosition)
+      with i_risPoints3 = I_risPointTransform(
+        e_yePosVector(3),
+        M_3,
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#2d70b3", hidden: true }
+
+  i_risPoints2D4 =
+    (
+      p_ointIntersect(g_etVectorAt(i_risPoints4, n), c_amPosition)
+      with i_risPoints4 = I_risPointTransform(
+        e_yePosVector(4),
+        M_4,
+        1
+      ) for n = [1 ... 7]
+    ) @{ color: "#2d70b3", hidden: true }
+
+  "Parameters for iris"
+
+  n_umIris = 6 @{ color: "#388c46", slider: @{ min: 1, max: 15, step: 1 } }
+
+  i_coef = 0.6 @{ color: "#c74440", slider: @{ min: 0, max: 2 } }
+
+  f_coef = 1 @{ color: "#2d70b3", slider: @{ min: 0, max: 2 } }
+
+  "Colour gradient for bezier curve Iris"
+
+  I_risGradient = c_olourGradientHSV([180, 1, 0.8], [270, 0, 1], n_umIris, 1) @{
+    color: "#c74440",
+  }
+
+  "Bezier curves:"
+
+  T_B(e_yePoints2D1.x, e_yePoints2D1.y) @{
+    color: w_hite,
+    lines: @{ width: E_O(1) },
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  T_B(e_yePoints2D2.x, e_yePoints2D2.y) @{
+    color: w_hite,
+    lines: @{ width: E_O(2) },
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  T_B(e_yePoints2D3.x, e_yePoints2D3.y) @{
+    color: w_hite,
+    lines: @{ width: E_O(3) },
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  T_B(e_yePoints2D4.x, e_yePoints2D4.y) @{
+    color: w_hite,
+    lines: @{ width: E_O(4) },
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  (i_coef + n(f_coef - i_coef) / n_umIris) *
+    (T_B(i_risPoints2D1.x, i_risPoints2D1.y) - (I_pos.x + i * I_pos.y)) +
+    (I_pos.x + i * I_pos.y)
+  with I_pos = p_ointIntersect(e_yePosVector(1), c_amPosition) for n = [
+    n_umIris
+    ...
+    1
+  ] @{
+    color: I_risGradient,
+    lines: @{ width: 0 },
+    fill: I_O(1),
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  (i_coef + n(f_coef - i_coef) / n_umIris) *
+    (T_B(i_risPoints2D2.x, i_risPoints2D2.y) - (I_pos.x + i * I_pos.y)) +
+    (I_pos.x + i * I_pos.y)
+  with I_pos = p_ointIntersect(e_yePosVector(2), c_amPosition) for n = [
+    n_umIris
+    ...
+    1
+  ] @{
+    color: I_risGradient,
+    lines: @{ width: 0 },
+    fill: I_O(2),
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  (i_coef + n(f_coef - i_coef) / n_umIris) *
+    (T_B(i_risPoints2D3.x, i_risPoints2D3.y) - (I_pos.x + i * I_pos.y)) +
+    (I_pos.x + i * I_pos.y)
+  with I_pos = p_ointIntersect(e_yePosVector(3), c_amPosition) for n = [
+    n_umIris
+    ...
+    1
+  ] @{
+    color: I_risGradient,
+    lines: @{ width: 0 },
+    fill: I_O(3),
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  (i_coef + n(f_coef - i_coef) / n_umIris) *
+    (T_B(i_risPoints2D4.x, i_risPoints2D4.y) - (I_pos.x + i * I_pos.y)) +
+    (I_pos.x + i * I_pos.y)
+  with I_pos = p_ointIntersect(e_yePosVector(4), c_amPosition) for n = [
+    n_umIris
+    ...
+    1
+  ] @{
+    color: I_risGradient,
+    lines: @{ width: 0 },
+    fill: I_O(4),
+    domain: @{ t: @{ min: 0, max: 2 } },
+  }
+
+  p_aram10 = 0 @{
+    color: "#000000",
+    slider: @{
+      loopMode: "PLAY_ONCE",
+      period: 5333.333333333333,
+      min: 0,
+      max: 1,
+    },
+  }
+}
+
+folder "Bezier curves" {
+  table {
+    x_eye =
+      [
+        2,
+        1,
+        -1,
+        -2,
+        -1,
+        1,
+        2,
+        NaN,
+        NaN,
+        0,
+        -0.7 * r_etinaScale,
+        -0.7 * r_etinaScale,
+        0,
+        0.7 * r_etinaScale,
+        0.7 * r_etinaScale,
+        0
+      ] @{ color: "#388c46", hidden: true }
+
+    y_eye =
+      [
+        0,
+        -1.75,
+        -1.75,
+        0,
+        1.75,
+        1.75,
+        0,
+        NaN,
+        NaN,
+        0.5 * r_etinaScale,
+        0.5 * r_etinaScale,
+        -0.5 * r_etinaScale,
+        -0.5 * r_etinaScale,
+        -0.5 * r_etinaScale,
+        0.5 * r_etinaScale,
+        0.5 * r_etinaScale
+      ] @{
+      color: "#6042a6",
+      hidden: true,
+      points: @{ opacity: 0.9, size: 9, drag: "XY" },
+    }
+  }
+
+  g_7(t) @{
+    color: "#2d70b3",
+    hidden: true,
+    domain: @{ t: @{ min: 0, max: 5 } },
+  }
+
+  r_etinaScale = 1 - 0.8 * p_aram8 ^ 2 @{
+    color: "#000000",
+    slider: @{ min: 0, max: 1 },
+  }
+
+  "x_eyes and y_eyes are the lists of points to make the eye bezier curve"
+
+  "x_eyes `\\to` (List[num]):\n\n@param scale (num) | Scales the x values\n@param s_pecificDisplacement (list[num]) | A list of numbers of length 7 to shift the list of values"
+
+  x_eyes(s_cale, s_pecificDisplacement) =
+    s_pecificDisplacement + s_cale * [2, 1, -1, -2, -1, 1, 2] @{
+    color: "#6042a6",
+  }
+
+  "y_eyes `\\to` (List[num]):\n\n@param scale (num) | Scales the y values\n@param s_pecificDisplacement (list[num]) | A list of numbers of length 7 to shift the list of values"
+
+  y_eyes(s_cale, s_pecificDisplacement) =
+    s_pecificDisplacement + s_cale * [0, -1.75, -1.75, 0, 1.75, 1.75, 0] @{
+    color: "#6042a6",
+  }
+
+  table {
+    x_iris = [0.6, 0.6, -0.6, -0.6, -0.6, 0.6, 0.6] @{
+      color: "#6042a6",
+      hidden: true,
+    }
+
+    y_iris = [0, 0.8, 0.8, 0, -0.8, -0.8, 0] @{
+      color: w_hite,
+      hidden: true,
+      points: @{ drag: "XY" },
+    }
+  }
+
+  i_risPoints = (x_iris, y_iris) @{ color: "#c74440", hidden: true }
+} @{ collapsed: true }
+
+folder "Parametric functions grid" {
+  p_os = 0 * i @{ color: "#388c46", hidden: true }
+
+  "These parametric functions were taken from here:\nhttps://www.desmos.com/calculator/olsr4fayfq"
+
+  R_1(t) = 2 * r_0(floor((2 * r_0 * d_0 + 1) * t) / (2 * r_0 * d_0) - 0.5) @{
+    color: "#388c46",
+  }
+
+  R_2(t) = 2 * r_0(mod((2 * r_0 * d_0 + 1) * t, 1) - 0.5) @{ color: "#388c46" }
+
+  X(z) = real(f(z)) @{ color: "#c74440" }
+
+  Y(z) = imag(f(z)) @{ color: "#2d70b3" }
+
+  "Real and Imaginary parametric lines functions"
+
+  P_L(t) = [R_1(t) + i * R_2(t) + p_os, i * R_1(t) + R_2(t) + p_os] @{
+    color: "#6042a6",
+    hidden: true,
+  }
+
+  "Imaginary parametric lines ↓"
+
+  p_ar * X(R_1(t) + i * R_2(t) + p_os) + (1 - p_ar) * R_1(t) +
+    i(p_ar * Y(R_1(t) + i * R_2(t) + p_os) + (1 - p_ar) * R_2(t)) +
+    p_os(1 - p_ar) @{ color: "#388c46" }
+
+  "Real parametric lines ↓"
+
+  p_ar * X(R_2(t) + i * R_1(t) + p_os) + (1 - p_ar) * R_2(t) +
+    i(p_ar * Y(R_2(t) + i * R_1(t) + p_os) + (1 - p_ar) * R_1(t)) +
+    p_os(1 - p_ar) @{ color: "#2d70b3" }
+
+  "Note that here is how the parametric functions above work:\nIt does a linear interpolation between the real part of the parametric to the transformed version of the real part of the parametric line. The same is repeated for the imaginary one (which represents the y direction)."
+
+  "I also added the position complex number in the lines to offset the input. This allows the user to check what the complex function does at in a specific region of values."
+} @{ collapsed: true, hidden: true }
+
+folder "Local Area (Polygon)" {
+  "Note that the area for this feature doesn't work the best. I am using Desmos' built-in fill feature for filling in the area of parametric curves. As a result, this is sometimes unable to only shade in regions that are considered to be fully closed."
+
+  p_os2 = 0 * i @{ color: "#2d70b3" }
+
+  table {
+    x_3 = [-2.2, -0.08, 1.32, 0.51] @{ color: "#6042a6", hidden: true }
+
+    y_3 = [0.37, 2.17, 1.4, -1.56] @{
+      color: "#000000",
+      points: @{ opacity: 0.5, size: 9, drag: "XY" },
+    }
+  }
+
+  c_points = x_3 + i * y_3 + p_os2 @{ color: "#388c46", hidden: true }
+
+  p_transformed = (1 - p_ar) * c_points + p_ar * f(c_points) @{
+    color: "#388c46",
+    hidden: true,
+  }
+
+  L_ines =
+    (
+      t(c_points[n]) + (1 - t) * c_points[mod(n, count(c_points)) + 1] for n = [
+        1
+        ...
+        count(c_points)
+      ]
+    ) @{ color: "#2d70b3" }
+
+  (1 - p_ar) * L_ines + p_ar * f(L_ines) @{ color: "#2d70b3", fill: 0.4 }
+
+  polygon((real(p_transformed), imag(p_transformed))) @{
+    color: "#2d70b3",
+    lines: @{ width: 0 },
+  }
+} @{ collapsed: true, hidden: true }
+
+folder "Local Area (Curve)" {
+  "This area visualization is used for bezier curves. You can create modify the existing bezier curve to make any curved shape you want (add more points in the table if you want to) and you can change the position by moving the blue point)"
+
+  p_os3 = 0 * i @{ color: "#2d70b3" }
+
+  table {
+    x_5 = [1, -0.89, -1.72, 1] @{ color: "#6042a6", hidden: true }
+
+    y_5 = [0, -2.63, 2.17, 0] @{
+      color: "#000000",
+      points: @{ opacity: 0.9, size: 9, drag: "XY" },
+    }
+  }
+
+  B_c(x_5, y_5) + p_os3 @{ color: "#2d70b3" }
+
+  (1 - p_ar) * (B_c(x_5, y_5) + p_os3) + p_ar * f(B_c(x_5, y_5) + p_os3) @{
+    color: "#2d70b3",
+    fill: 0.4,
+  }
+} @{ collapsed: true, hidden: true }
+
+folder "Transformed points" {
+  g_rid + p_ar * (f(g_rid) - g_rid) @{ color: "#2d70b3" }
+} @{ collapsed: true, hidden: true }
+
+"\n\n\n\n\nTry these functions:\nPolynomial\nRaise z to the power of i\nRadical\nSinusoidal\nReciprocal trig functions\nReciprocal (Related to the Riemann sphere)\nNatural logarithm\nExponential (with e)\nz^z (makes a weird fractal?)\n|z|/z (converges to the unit circle)\nsqrt(sin(z))\nsin(1/z)"
+
+"Note that many of these functions will result in fractals (try out the hyperbolic trig functions and the hyperbolic reciprocal trig functions)"
+
+folder "Standard points" {
+  q_0 = 20 @{ color: "#6042a6", slider: @{ max: 20 } }
+
+  g_rid = (n + i * m for n = [-q_0 ... q_0], m = [-q_0 ... q_0]) @{
+    color: "#388c46",
+  }
+} @{ collapsed: true, hidden: true }
+
+folder "Bezier curve functions" {
+  "Bezier Curve –» (Parametric):\n\nArguments:\n  x | (list[num]) | A list of the x coordinates of points\n  y | (list[num]) | A list of the y coordinates of points\n\nReturns:\n  Parametric curve formed by the given points"
+
+  B_c(x, y) =
+    (
+      sum n=(0 ... count(x) - 1)
+      (
+        nCr(count(x) - 1, n) * (1 - t) ^ (count(x) - 1 - n) * t ^ n *
+          (x[n + 1] + i * y[n + 1])
+      )
+    ) @{ color: "#000000" }
+
+  "4-Point Bezier Curve –» (Parametric):\n\nArguments:\n  t | (num) | The parameter of this curve\n  x | (list[num]) | A list of the x coordinates of points\n  y | (list[num]) | A list of the y coordinates of points\n\nReturns:\n  4 point bezier curve formed by the given points"
+
+  B_4(t, x, y) =
+    (
+      sum n=(0 ... 3)
+      (nCr(3, n) * (1 - t) ^ (3 - n) * t ^ n * (x[n + 1] + i * y[n + 1]))
+    ) @{ color: "#2d70b3" }
+
+  "Table 4-Point Bezier Curve –» (Parametric):\n\nArguments:\n  x | (list[num]) | A list of the x coordinates of points\n  y | (list[num]) | A list of the y coordinates of points\n\nReturns:\n  A series of 4-point bezier curves that are connected to each other\n\nNote:\n- You need to increase the upper bound of the parameter to show the full curve\n- You can break up the curve by adding 2 empty rows in the table (in between the points that connect the curves)"
+
+  T_B(x, y) =
+    (
+      B_4(mod(t, 1), p_oints.x, p_oints.y)
+      with p_oints = [
+        (x, y)[3 * floor(t) + 1],
+        (x, y)[3 * floor(t) + 2],
+        (x, y)[3 * floor(t) + 3],
+        (x, y)[3 * floor(t) + 4]
+      ]
+    ) @{ color: "#000000" }
+
+  "Linear Interpolation Function –» (Parametric):\n\nArguments:\n  p_0 | (point) | First point of the line\n  p_1 | (point) | Last point of the line\n\nReturns:\n  A parametric line from p_0 to p_1"
+
+  l_erp(p_0, p_1, t) = p_0 + t(p_1 - p_0) + (0, 0) @{ color: "#388c46" }
+
+  "Complex Linear Interpolation Function –» (Parametric):\n\nArguments:\n  c_0 | (complex) | First complex point of the line\n  c_1 | (complex) | Last complex point of the line\n\nReturns:\n  A complex parametric line from c_0 to c_1"
+
+  l_erpC(c_0, c_1, t) = c_0 + t(c_1 - c_0) + 0 * i @{ color: "#c74440" }
+} @{ collapsed: true, hidden: true }
+
+folder "Logic functions" {
+  "Equals logic function –» (bool)\n\nArguments:\n  x | (num) | Number on the left end of the comparison\n  n | (num) | Number of the right end of the comparison\n\nReturns:\n  1 if true, 0 if false.\n\nCompares: (x == n)"
+
+  E_Q(x, n) = {x = n: 1, 0} @{ color: "#c74440" }
+
+  "Less than logic function –» (bool)\n\nArguments:\n  x | (num) | Number on the left end of the comparison\n  n | (num) | Number of the right end of the comparison\n\nReturns:\n  1 if true, 0 if false.\n\nCompares: (x < n)"
+
+  L_T(x, n) = {x < n: 1, 0} @{ color: "#6042a6" }
+
+  "Less than or equals logic function –» (bool)\n\nArguments:\n  x | (num) | Number on the left end of the comparison\n  n | (num) | Number of the right end of the comparison\n\nReturns:\n  1 if true, 0 if false.\n\nCompares: (x ≤ n)"
+
+  L_TE(x, n) = {x <= n: 1, 0} @{ color: "#000000" }
+
+  "Greater than logic function –» (bool)\n\nArguments:\n  x | (num) | Number on the left end of the comparison\n  n | (num) | Number of the right end of the comparison\n\nReturns:\n  1 if true, 0 if false.\n\nCompares: (x > n)"
+
+  G_T(x, n) = {x > n: 1, 0} @{ color: "#c74440" }
+
+  "Greater than or equals logic function –» (bool)\n\nArguments:\n  x | (num) | Number on the left end of the comparison\n  n | (num) | Number of the right end of the comparison\n\nReturns:\n  1 if true, 0 if false.\n\nCompares: (x ≥ n)"
+
+  G_TE(x, n) = {x >= n: 1, 0} @{ color: "#2d70b3" }
+
+  "Or logic function –» (bool)\n\nArguments:\n  p | (bool) | Can be a bool from another logic function\n  q | (bool) | Can be a bool from another logic function\n\nReturns:\n  1 if at least p or q is 1, 0 if otherwise.\n\nCompares: (p || q)"
+
+  O_R(p, q) = {p = 1: 1, q = 1: 1, 0} @{ color: "#2d70b3" }
+
+  "And logic function –» (bool)\n\nArguments:\n  p | (bool) | Can be a bool from another logic function\n  q | (bool) | Can be a bool from another logic function\n\nReturns:\n  1 if both p and q are 1, 0 if otherwise.\n\nCompares: (p && q)"
+
+  A_ND(p, q) = {p = 0: 0, q = 0: 0, 1} @{ color: "#c74440" }
+
+  "Not logic function –» (bool)\n\nArguments:\n  p | (bool) | Can be a bool from another logic function\n\nReturns:\n  1 if p=0, 0 if p=1.\n\nEvaluates: (!p)"
+
+  N_OT(p) = {p = 0: 1, p = 1: 0} @{ color: "#2d70b3", hidden: true }
+} @{ collapsed: true, hidden: true }
+
+folder "Actions" {
+  r_eset = p_arameter -> p_arameter - 0.005 * G_T(p_arameter, 0) @{
+    color: "#c74440",
+  }
+} @{ collapsed: true, hidden: true }
+
+folder "Colours" {
+  w_hite = rgb(255, 255, 255) @{ color: "#000000" }
+
+  b_eige = hsv(50, 0.3, 1) @{ color: "#2d70b3" }
+} @{ collapsed: true, hidden: true }
+
+folder "Shape & Point functions" {
+  "Star Polygon `\\to` (Polygon):\n\nReturns:\n  A 5-point star polygon\n\nArguments:\n@param c_enter (point) | The point that the star will be centered around\n@param o_uterRadius (num) | The distance of the outer vertices to the center\n@param i_nnerRadius (num) | The distance of the inner vertices to the center\n@param a_ngle (num) | Rotates the polygon by angle radians counter-clockwise"
+
+  s_tarPolygon(c_enter, o_uterRadius, i_nnerRadius, a_ngle) =
+    (
+      polygon(
+        c_enter +
+          r_otatePoint(
+            [
+              o_uterVertex,
+              r_otatePoint(i_nnerVertex, tau / 10),
+              r_otatePoint(o_uterVertex, (2 * tau) / 10),
+              r_otatePoint(i_nnerVertex, (3 * tau) / 10),
+              r_otatePoint(o_uterVertex, (4 * tau) / 10),
+              r_otatePoint(i_nnerVertex, (5 * tau) / 10),
+              r_otatePoint(o_uterVertex, (6 * tau) / 10),
+              r_otatePoint(i_nnerVertex, (7 * tau) / 10),
+              r_otatePoint(o_uterVertex, (8 * tau) / 10),
+              r_otatePoint(i_nnerVertex, (9 * tau) / 10)
+            ],
+            a_ngle
+          )
+      )
+      with o_uterVertex = (0, o_uterRadius), i_nnerVertex = (0, i_nnerRadius)
+    ) @{ color: "#c74440" }
+
+  "N Star Polygon `\\to` (Polygon):\n\nReturns:\n  An N-point star polygon\n\nArguments:\n@param c_enter (point) | The point that the star will be centered around\n@param o_uterRadius (num) | The distance of the outer vertices to the center\n@param i_nnerRadius (num) | The distance of the inner vertices to the center\n@param a_ngle (num) | Rotates the polygon by angle radians counter-clockwise\n@param n_umPoints (num) | Determines the number of outer vertices that the star will have."
+
+  N_starPolygon(c_enter, o_uterRadius, i_nnerRadius, a_ngle, n_umPoints) =
+    (
+      polygon(
+        c_enter +
+          r_otatePoint(
+            (
+              x * cos((tau * [0 ... 2 * n_umPoints - 1]) / (2 * n_umPoints)) -
+                y * sin((tau * [0 ... 2 * n_umPoints - 1]) / (2 * n_umPoints)),
+              x * sin((tau * [0 ... 2 * n_umPoints - 1]) / (2 * n_umPoints)) +
+                y * cos((tau * [0 ... 2 * n_umPoints - 1]) / (2 * n_umPoints))
+            ),
+            a_ngle
+          )
+      )
+      with x = 0, y = mod([0 ... 2 * n_umPoints - 1] + 1, 2) * o_uterRadius +
+        mod([0 ... 2 * n_umPoints - 1], 2) * i_nnerRadius
+    ) @{ color: "#2d70b3" }
+
+  "Rotate Point `\\to` (point):\n\nReturns:\n A point rotated by `a_ngle` radians\n\nArguments:\n@param p_oint (point) | The point that will be rotated\n@param a_ngle (point) | Rotates the given point by `a_ngle` radians"
+
+  r_otatePoint(p_oint, a_ngle) =
+    (
+      p_oint.x * cos(a_ngle) - p_oint.y * sin(a_ngle),
+      p_oint.x * sin(a_ngle) + p_oint.y * cos(a_ngle)
+    ) @{ color: "#6042a6" }
+
+  "Rectangle Gradient `\\to` (list[Polygon]):\n\nReturns:\n  A list of rectangle polygons\n\nArguments:\n@param p_oint (point) | The bottom left point of the rectangle\n@param w_idth (num) | The width of the rectangle\n@param h_eight (num) | The height of the rectangle\n@param n_umRectangles (num) | Splits up the rectangle into `n_umRectangles` amount of rectangles\n@param a_ngle (num) | Rotates the rectangle by `a_ngle` radians"
+
+  r_ectGradient(p_oint, w_idth, h_eight, n_umRectangles, a_ngle) =
+    (
+      polygon(
+        r_otatePoint(
+          (p_oint.x, p_oint.y + h_eight * (n / n_umRectangles)),
+          a_ngle
+        ),
+        r_otatePoint(
+          (p_oint.x + w_idth, p_oint.y + h_eight * (n / n_umRectangles)),
+          a_ngle
+        ),
+        r_otatePoint(
+          (p_oint.x + w_idth, p_oint.y + h_eight * ((n + 1) / n_umRectangles)),
+          a_ngle
+        ),
+        r_otatePoint(
+          (p_oint.x, p_oint.y + h_eight * ((n + 1) / n_umRectangles)),
+          a_ngle
+        )
+      ) for n = [0 ... n_umRectangles - 1]
+    ) @{ color: "#2d70b3", hidden: true }
+
+  "PolygonGradient `\\to` (list[polygon]):\n\nReturns:\n  A list of polygons\n\nArguments:\n@param c_enter (point) | Shifts the polygons relative to the `c_enter` point\n@param p_oints (list[point]) | The polygon is formed by the list of points `p_oints`\n@param i_nitialCoef (num) | The first polygon will be scaled by `i_nitialCoef`\n@param f_inalCoef (num) | The final polygon will be scaled by `f_inalCoef`\n@param n_umPolygons (num) | Splits up the polygons into `n_umPolygons` amount of polygons\n@param s_pread (num) | Greater `s_pread` values converge the inner polygons to the inner radius. Lesser `s_pread` values converge the inner polygons to the outer radius\n@param a_ngle (num) | Rotates the polygons by `a_ngle` radians\n@param r_everseOrder (bool) | If `1`, then the order that the polygons are drawn is inverted. If `0`, then the order remains the same."
+
+  p_olygonGradient(
+    c_enter,
+    p_oints,
+    i_nitialCoef,
+    f_inalCoef,
+    s_pread,
+    n_umPolygons,
+    a_ngle,
+    r_everseOrder
+  ) =
+    (
+      polygon(
+        c_enter +
+          (
+            i_nitialCoef +
+              (n / n_umPolygons) ^ s_pread * (f_inalCoef - i_nitialCoef)
+          ) *
+            r_otatePoint(p_oints, a_ngle)
+      ) for n = [
+        n_umPolygons ^ (1 - r_everseOrder)
+        ...
+        n_umPolygons ^ r_everseOrder
+      ]
+    ) @{ color: "#6042a6" }
+
+  "CircleGradient `\\to` (list[Parametric]):\n\nReturns:\n  A list of circle Parametrics\n\nArguments:\n@param c_enter (point) | Shifts the polygons relative to the `c_enter` point\n@param p_oints (list[point]) | The circle is formed by the list of points `p_oints`\n@param i_nitialCoef (num) | The first circle will be scaled by `i_nitialCoef`\n@param f_inalCoef (num) | The final circle will be scaled by `f_inalCoef`\n@param n_umCircles (num) | Splits up the circles into `n_umCircles` amount of circles\n@param s_pread (num) | Greater `s_pread` values converge the inner circles to the inner radius. Lesser `s_pread` values converge the inner circles to the outer radius\n@param a_ngle (num) | Rotates the circles by `a_ngle` radians\n@param r_everseOrder (bool) | If `1`, then the order that the circles are drawn is inverted. If `0`, then the order remains the same."
+
+  c_ircleGradient(
+    c_enter,
+    i_nitialCoef,
+    f_inalCoef,
+    s_pread,
+    n_umCircles,
+    r_everseOrder
+  ) =
+    (
+      c_enter +
+        (
+          i_nitialCoef +
+            (n / n_umCircles) ^ s_pread * (f_inalCoef - i_nitialCoef)
+        ) *
+          (cos(t), sin(t)) for n = [
+        n_umCircles ^ (1 - r_everseOrder)
+        ...
+        n_umCircles ^ r_everseOrder
+      ]
+    ) @{ color: "#388c46" }
+} @{ collapsed: true, hidden: true }
+
+folder "Colour functions" {
+  "Colour Gradient HSV function `\\to` (List[Colour]):\n\nReturns:\n  A list of colours that forms a gradient from `c_olour0` to `c_olour1`\n\n@param c_olour0 (list[num]) | List of HSV values to form the start of the gradient\n@param c_olour1 (list[num]) | List of HSV values to form the  end of the gradient\n@param n_umIntervals (num) | Number of intermediary colours in the gradient\n@param s_pread (num) | Greater `s_pread` values converge the colours to the start of the gradient. Lesser `s_pread` values converge the colours to the end of the gradient.\n"
+
+  c_olourGradientHSV(c_olour0, c_olour1, n_umIntervals, s_pread) =
+    (
+      hsv(
+        c_olour0[1] +
+          (n / n_umIntervals) ^ s_pread * (c_olour1[1] - c_olour0[1]),
+        c_olour0[2] +
+          (n / n_umIntervals) ^ s_pread * (c_olour1[2] - c_olour0[2]),
+        c_olour0[3] + (n / n_umIntervals) * (c_olour1[3] - c_olour0[3])
+      ) for n = [0 ... n_umIntervals]
+    ) @{ color: "#c74440" }
+} @{ collapsed: true, hidden: true }
+
+folder "Matrix transformations" {
+  "Get vector at position function `\\to` (list[num]):\n\n@param l_ist (list[num]) | 1D list containing 3D vectors whose indices are spaced by multiples of 3\n@param i_ndex (num) | Position of the vector in the list."
+
+  g_etVectorAt(l_ist, i_ndex) =
+    l_ist[3 * (i_ndex - 1) + 1, 3 * (i_ndex - 1) + 2, 3 * (i_ndex - 1) + 3] @{
+    color: "#c74440",
+  }
+
+  "3x2 Matrix-vector multiplication `\\to` (list[num]):\n\n@param M_atrix (list[num]) | 1D list containing the vectors of the transformed plane \n@param v_ector (point) | Point to be transformed"
+
+  M_ult3x2List(M_atrix, v_ector) =
+    [
+      v_ector.x * g_etVectorAt(M_atrix, 1)[1] +
+        v_ector.y * g_etVectorAt(M_atrix, 2)[1],
+      v_ector.x * g_etVectorAt(M_atrix, 1)[2] +
+        v_ector.y * g_etVectorAt(M_atrix, 2)[2],
+      v_ector.x * g_etVectorAt(M_atrix, 1)[3] +
+        v_ector.y * g_etVectorAt(M_atrix, 2)[3]
+    ] @{ color: "#6042a6" }
+
+  "Perspective projection onto xy plane `\\to` (point):\n\n@param p_ointPosition (list[num]) | Position of the point to be projected\n@param c_ameraPosition (num) | The z-position of the camera"
+
+  p_ointIntersect(p_ointPosition, c_ameraPosition) =
+    (c_ameraPosition / (c_ameraPosition - p_ointPosition[3])) *
+      (p_ointPosition[1], p_ointPosition[2]) @{ color: "#c74440" }
+
+  "Cross Product function `\\to` (list[num]):\n\n@param v_1 (list[num]) | List of length 3\n@param v_2 (list[num]) | List of length 3"
+
+  c_rossProduct(v_1, v_2) =
+    [
+      v_1[2] * v_2[3] - v_1[3] * v_2[2],
+      v_1[3] * v_2[1] - v_1[1] * v_2[3],
+      v_1[1] * v_2[2] - v_1[2] * v_2[1]
+    ] @{ color: "#388c46" }
+
+  "Norm function `\\to` (num):\n\n@param v_ector (list[num]) | List of arbitrary length"
+
+  N_orm(v_ector) = sqrt(sum n=(1 ... length(v_ector)) (v_ector[n] ^ 2)) @{
+    color: "#6042a6",
+  }
+
+  "Basis vector I `\\to` (list[num]):\n\nThis produces a transformed vector from î\n\n@param n_ormalVector (list[num]) | List of length 3 representing the normal vector of a given plane."
+
+  b_asisVectorI(n_ormalVector) =
+    (B / N_orm(B) with B = [1, 0, -(n_ormalVector[1] / n_ormalVector[3])]) @{
+    color: "#aaaaaa",
+    hidden: true,
+  }
+
+  "Basis vector J `\\to` (list[num]):\n\nThis produces a transformed vector from î\n\n@param n_ormalVector (list[num]) | List of length 3 representing the normal vector of a given plane.\n@param f_irstBasisVector (list[num]) | List of length 3 obtained from using the `b_asisVectorI(n_ormalVector)` function"
+
+  b_asisVectorJ(n_ormalVector, f_irstBasisVector) =
+    (
+      c_ross / N_orm(c_ross)
+      with c_ross = c_rossProduct(n_ormalVector, f_irstBasisVector)
+    ) @{ color: "#388c46" }
+
+  "Eye points transformation function `\\to` (list[num]):\n\n@param p_osVector (list[num]) | 3D coordinates of the eye's position\n@param M_atrix (list[num]) | List of numbers containing the two basis vectors\n@param p_aram (num) | Animation parameter for the eye closing\n@param s_cale (num) | Scales the eye points to increase/decrease the size of the eye"
+
+  E_yePointTransform(p_osVector, M_atrix, p_aram, s_cale) =
+    (
+      join(
+        p_osVector,
+        p_osVector,
+        p_osVector,
+        p_osVector,
+        p_osVector,
+        p_osVector,
+        p_osVector
+      ) +
+        join(
+          M_ult3x2List(M_atrix, e_yePoints[1]),
+          M_ult3x2List(M_atrix, e_yePoints[2]),
+          M_ult3x2List(M_atrix, e_yePoints[3]),
+          M_ult3x2List(M_atrix, e_yePoints[4]),
+          M_ult3x2List(M_atrix, e_yePoints[5]),
+          M_ult3x2List(M_atrix, e_yePoints[6]),
+          M_ult3x2List(M_atrix, e_yePoints[7])
+        )
+      with e_yePoints = (
+        x_eyes(1, [0, 0, 0, 0, 0, 0, 0]),
+        y_eyes(
+          1,
+          [
+            0,
+            1.75 * p_aram,
+            1.75 * p_aram,
+            0,
+            -1.75 * p_aram,
+            -1.75 * p_aram,
+            0
+          ]
+        )
+      )
+    ) @{ color: "#388c46" }
+
+  "Retina points transformation function `\\to` (list[num]):\n\nNOTE: There is no positioning done with this function since it is expected that you do the positioning with the bezier curve.\n\n@param p_osVector (list[num]) | Vector containing the 3D position of the iris\n@param M_atrix (list[num]) | List of numbers containing the two basis vectors\n@param s_cale (num) | Scales the retina points to increase/decrease the size of the iris"
+
+  I_risPointTransform(p_osVector, M_atrix, s_cale) =
+    join(
+      p_osVector,
+      p_osVector,
+      p_osVector,
+      p_osVector,
+      p_osVector,
+      p_osVector,
+      p_osVector
+    ) +
+      join(
+        M_ult3x2List(M_atrix, i_risPoints[1]),
+        M_ult3x2List(M_atrix, i_risPoints[2]),
+        M_ult3x2List(M_atrix, i_risPoints[3]),
+        M_ult3x2List(M_atrix, i_risPoints[4]),
+        M_ult3x2List(M_atrix, i_risPoints[5]),
+        M_ult3x2List(M_atrix, i_risPoints[6]),
+        M_ult3x2List(M_atrix, i_risPoints[7])
+      ) @{ color: "#000000" }
+} @{ collapsed: true, hidden: true }
