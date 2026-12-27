@@ -1,3 +1,5 @@
+"Graph link: https://www.desmos.com/calculator/kaipwixgag"
+
 settings @{
   randomSeed: "71a5fea333d81c2c1b71da11491a76f5",
   viewport: @{
