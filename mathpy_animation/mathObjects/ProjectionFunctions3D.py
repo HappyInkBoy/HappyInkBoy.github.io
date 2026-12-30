@@ -14,7 +14,7 @@ def project3DOnto2D(cameraPosition: Vec3, cameraDestination: Vec3, objectPoint: 
 
 	planeMidPoint = cameraPosition + projectionPlaneDistance*cameraDirection
 
-	objectDifferenceVector = objectPoint - cameraPosition
+	objectDifferenceVector = (objectPoint - cameraPosition).normalize()
 
 	intersectionParameter = (cameraDirection.dot(planeMidPoint - cameraPosition))/(cameraDirection.dot(objectDifferenceVector))
 	pointOfIntersection = cameraPosition + intersectionParameter*objectDifferenceVector
@@ -48,7 +48,9 @@ def project3DOnto2D(cameraPosition: Vec3, cameraDestination: Vec3, objectPoint: 
 
 	inverseProjectionMatrix = Mat3(m0,m1,m2,m3,m4,m5,m6,m7,m8)
 
-	return inverseProjectionMatrix @ projectedObjectDifferenceVector
+	projected3Dvector = inverseProjectionMatrix @ projectedObjectDifferenceVector
+
+	return Vec2(projected3Dvector[0], projected3Dvector[1])
 	
 
 
