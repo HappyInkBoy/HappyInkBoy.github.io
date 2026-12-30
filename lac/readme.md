@@ -1,3 +1,7 @@
+# To see the calculator online
+
+Open web browser to https://happyinkboy.github.io/lac/calculator.html
+
 # To test locally
 
 * open terminal
@@ -8,10 +12,6 @@
 # To publish
 
 * push to github repo so it is available via github pages
-
-# To consume as a user
-
-Open web browser to https://happyinkboy.github.io/lac/calculator.html
 
 # References:
 
